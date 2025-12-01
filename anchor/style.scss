@@ -1,0 +1,62 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+@mixin flex() {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body {
+  background-color: #111;
+  anchor-name: --some-anchor;
+  transition: all linear 0.5s;
+  @include flex();
+}
+
+.box {
+  height: 200px;
+  width: 200px;
+  border-radius: 10px;
+  transition: all linear 0.5s;
+
+  &:hover{
+     anchor-name: --some-anchor;
+    // scale: 0.9;
+  }
+
+}
+
+.red {
+  background-color: rgba(255, 0, 0, 0.808);
+ 
+}
+.blue {
+  background-color: rgba(0, 0, 255, 0.811);
+  
+}
+.green {
+  background-color: rgba(0, 128, 0, 0.804);
+  
+}
+
+.anchor {
+  background-color: #b9b9b9;
+  border-radius: 10px;
+  position: absolute;
+  position-anchor: --some-anchor;
+  top: anchor(top);
+  left: anchor(left);
+  right: anchor(right);
+  bottom: anchor(bottom);  
+  pointer-events: none;
+  transition: all linear 0.5s;
+  mix-blend-mode: difference;  
+}
